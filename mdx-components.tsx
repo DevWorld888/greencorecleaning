@@ -4,6 +4,7 @@
 
 import type { MDXComponents } from "mdx/types";
 import Link from "next/link";
+import { PostPhoto } from "@/components/blog/PostPhoto";
 import { ServiceCallout } from "@/components/blog/ServiceCallout";
 
 const components: MDXComponents = {
@@ -49,6 +50,7 @@ const components: MDXComponents = {
 
   // Custom components available in every post without importing them.
   ServiceCallout,
+  PostPhoto,
 };
 
 export function useMDXComponents(): MDXComponents {

@@ -1,6 +1,8 @@
 "use server";
 
 import { contactSchema, toContactFieldErrors, type ContactFieldErrors } from "@/lib/contact-validation";
+import { sendContactEmails } from "@/lib/email/contact-emails";
+import { sendFailedMessage } from "@/lib/email/layout";
 import { isSpam } from "@/lib/spam";
 
 export type ContactState =
@@ -21,11 +23,12 @@ export async function submitContact(_previous: ContactState, formData: FormData)
     };
   }
 
-  // PHASE 2: email the message to the business (Resend), together with the
-  // quote form. Needs the business email, a verified domain and server
-  // hosting. Until then the message is validated but not sent anywhere.
-  //
-  // await sendContactEmail(result.data);
+  try {
+    await sendContactEmails(result.data);
+  } catch (error) {
+    console.error("[contact] Email to the business failed:", error);
+    return { status: "error", message: sendFailedMessage() };
+  }
 
   return { status: "success", firstName: result.data.name.split(" ")[0] };
 }

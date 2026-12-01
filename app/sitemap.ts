@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     page("/", 1),
     page("/services", 0.9),
+    page("/service-areas", 0.7),
     page("/about", 0.6),
     page("/contact", 0.6),
     ...(hasRealProjects ? [page("/projects", 0.6)] : []),

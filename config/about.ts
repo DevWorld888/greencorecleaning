@@ -1,8 +1,9 @@
 // About Us page content.
 //
-// PLACEHOLDER: everything under `story` is lorem ipsum. It must be replaced
-// with the owner's real story (founder, motivation, experience, local
-// connection) before launch. Never replace it with invented facts.
+// `story` is based on the text supplied by the owners (Alejandra and Yhonn).
+// Confirmed: brand name "Green Core Cleaning", family-owned, Hobart-based,
+// over two years in business. "Property maintenance" was left out until its
+// scope is confirmed. Never add invented facts.
 //
 // `principles` is real: each point restates something already confirmed
 // elsewhere on the site (free quotes, the cleaning checklist, scheduling
@@ -17,12 +18,13 @@ export const about = {
   story: {
     heading: "Our story",
     paragraphs: [
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere erat a ante venenatis dapibus posuere velit aliquet. Cras mattis consectetur purus sit amet fermentum.",
-      "Donec ullamcorper nulla non metus auctor fringilla. Vestibulum id ligula porta felis euismod semper. Maecenas faucibus mollis interdum. Nullam quis risus eget urna mollis ornare vel eu leo.",
-      "Aenean lacinia bibendum nulla sed consectetur. Curabitur blandit tempus porttitor. Vivamus sagittis lacus vel augue laoreet rutrum faucibus dolor auctor.",
+      "Green Core Cleaning is a family-owned and operated business based in Hobart, Tasmania. Run by Alejandra and Yhonn, it's built on hands-on experience and a shared vision for doing the job properly.",
+      "For over two years, we've been cleaning family homes, Airbnb properties, commercial offices and construction sites. That work has taught us that every property, and every client, is different, so we approach each job with care rather than a one-size-fits-all routine.",
+      "We believe trust is earned through consistent work and honest communication. Our goal is to build lasting relationships with our clients, so they can feel confident their property is in good hands.",
     ],
-    founderName: "Lorem Ipsum",
-    founderRole: "Founder",
+    signoff: "Your property, our commitment.",
+    founderName: "Alejandra & Yhonn",
+    founderRole: "Founders",
   },
 
   principles: [
@@ -44,7 +46,7 @@ export const about = {
     {
       title: "Local to Hobart",
       text: `We're a Hobart business, cleaning homes and properties in ${formatAreaList()}.`,
-      link: { label: "Areas we cover", href: "/#areas" },
+      link: { label: "Areas we cover", href: "/service-areas" },
     },
   ],
 };

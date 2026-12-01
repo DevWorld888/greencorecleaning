@@ -1,5 +1,7 @@
 "use server";
 
+import { sendFailedMessage } from "@/lib/email/layout";
+import { sendQuoteEmails } from "@/lib/email/quote-emails";
 import { isSpam } from "@/lib/spam";
 import { quoteSchema, toFieldErrors, type QuoteFieldErrors } from "@/lib/quote-validation";
 
@@ -21,11 +23,12 @@ export async function submitQuote(_previous: QuoteState, formData: FormData): Pr
     };
   }
 
-  // PHASE 2: deliver the request to the business by email (Resend). Needs the
-  // business email, a verified domain and server hosting. Until then the
-  // request is validated but not sent anywhere.
-  //
-  // await sendQuoteEmail(result.data);
+  try {
+    await sendQuoteEmails(result.data);
+  } catch (error) {
+    console.error("[quote] Email to the business failed:", error);
+    return { status: "error", message: sendFailedMessage() };
+  }
 
   return { status: "success", firstName: result.data.name.split(" ")[0] };
 }

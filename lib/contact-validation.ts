@@ -26,7 +26,8 @@ export const contactSchema = z.object({
   consent: z.literal("on", { error: "Please agree so we can use your details to reply." }),
 });
 
-export type ContactFieldName = keyof z.input<typeof contactSchema>;
+export type ContactMessage = z.infer<typeof contactSchema>;
+export type ContactFieldName =keyof z.input<typeof contactSchema>;
 export type ContactFieldErrors = Partial<Record<ContactFieldName, string>>;
 
 export function toContactFieldErrors(error: z.ZodError): ContactFieldErrors {
