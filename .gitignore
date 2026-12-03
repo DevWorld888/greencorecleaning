@@ -40,3 +40,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Temporary Next.js config builds from hosting platforms
+*.next.config.*
+next.config.compiled.*
