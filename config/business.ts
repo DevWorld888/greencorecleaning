@@ -3,7 +3,7 @@
 // it has a value here, so nothing unconfirmed is published. Keep these values
 // identical to the Google Business Profile.
 //
-// Pending from the owner: social media links, email.
+// Pending from the owner: social media links.
 
 export type SocialNetwork = "Instagram" | "Facebook";
 
@@ -20,5 +20,6 @@ export const business = {
   phoneInternational: "+61 432 004 267" as string | null,
   /** International format without + or spaces, e.g. "61400123456". Opens a chat. */
   whatsapp: "61432004267" as string | null,
-  email: null as string | null,
+  /** Public contact address. Form emails are sent separately (see lib/email/transport.ts). */
+  email: "info@greencorecleaning.com.au" as string | null,
 };
